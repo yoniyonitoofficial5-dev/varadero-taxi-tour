@@ -517,8 +517,115 @@
     .sticky-bar a:active{transform:scale(.96)}
   }
 
+  /* Escenas vivas de los tres pasos: ilustracion de fondo en la parte
+     alta de cada tarjeta, con el numero montado sobre la costura.
+     El texto queda debajo, sin nada encima que lo tape. */
+  .step{overflow:hidden;padding:0 26px 26px}
+  .step-art{margin:0 -26px;height:112px;overflow:hidden;position:relative}
+  .step-art svg{display:block;width:100%;height:100%}
+  .step-map .step-art{background:linear-gradient(120deg,#fdf0cd,#fbe3ae)}
+  .step-send .step-art{background:linear-gradient(120deg,#fdeecb,#f3e5bd 55%,#e2efc4)}
+  .step-confirm .step-art{background:linear-gradient(120deg,#eef3d8,#e0efc0 55%,#fdf0cd)}
+  .step .n{margin:-23px 0 14px;position:relative;z-index:2;border:3px solid #fff}
+  @media (min-width:821px){ .steps::before{top:112px} }
+  @media (max-width:820px){ .step-art{height:104px} }
+  .map-route{stroke-dasharray:7 7;animation:map-dash 1.1s linear infinite}
+  .distance-line{stroke-dasharray:5 7;animation:map-dash 1.4s linear infinite}
+  @keyframes map-dash{to{stroke-dashoffset:-28}}
+  .map-pin{animation:pin-bob 2.6s ease-in-out infinite}
+  @keyframes pin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+  .map-x{transform-box:fill-box;transform-origin:center;animation:map-x-pulse 2.4s ease-in-out infinite}
+  @keyframes map-x-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+  .msg-fly{animation:msg-fly 4.4s ease-in-out infinite}
+  @keyframes msg-fly{
+    0%{transform:translate(0,6px) rotate(-3deg);opacity:0}
+    12%,34%{transform:translate(6px,2px) rotate(-2deg);opacity:1}
+    62%{transform:translate(102px,-20px) rotate(4deg);opacity:1}
+    80%{transform:translate(156px,-13px) scale(.62);opacity:1}
+    90%,100%{transform:translate(166px,-11px) scale(.5);opacity:0}}
+  .signal-arc{animation:signal-pulse 2.2s ease-in-out infinite}
+  @keyframes signal-pulse{0%,100%{opacity:.22}50%{opacity:1}}
+  .person-bob{animation:person-bob 3s ease-in-out infinite}
+  @keyframes person-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  .confirm-check{transform-box:fill-box;transform-origin:center;animation:confirm-pop 3s ease-in-out infinite}
+  @keyframes confirm-pop{0%,52%,100%{transform:scale(1)}68%{transform:scale(1.15)}82%{transform:scale(.97)}}
+  .phone-ring-sm{transform-box:fill-box;transform-origin:center;animation:phone-ring 2.8s ease-in-out infinite}
+
+  /* Mini escenas tematicas bajo la foto de cada ruta: una franja baja
+     con el detalle que va con el destino (avion, delfines, faro...).
+     Van fuera de la foto, asi el collage 16:9 se sigue viendo entero
+     y nada tapa precios ni botones. */
+  .route-art{margin-top:10px;height:38px;border-radius:10px;overflow:hidden;position:relative}
+  .route-art svg{display:block;width:100%;height:100%}
+  .route-art[data-art="aeropuerto"]{background:linear-gradient(90deg,#bfe6f2,#e8f3d8 58%,#fdeecb)}
+  .route-art[data-art="habana"]{background:linear-gradient(90deg,#8fc3d4,#f2cf9a 70%,#f7b733)}
+  .route-art[data-art="varadero"]{background:linear-gradient(90deg,#cdeef2,#fdf0cd 62%,#f7e3ba)}
+  .route-art[data-art="saturno"]{background:linear-gradient(90deg,#1d6a7a,#2f8f9e 58%,#57b3ac)}
+  .route-art[data-art="matanzas"]{background:linear-gradient(90deg,#a97c50,#c9a06b 55%,#8a6a4a)}
+  .route-art[data-art="delfinario"]{background:linear-gradient(90deg,#a8e0ee,#d8f3f2 58%,#bfe6f2)}
+  .route-art[data-art="marina"]{background:linear-gradient(90deg,#bfe6f2,#eef3d8 60%,#fdeecb)}
+  .route-art[data-art="bares"]{background:linear-gradient(90deg,#5b3a26,#8a5a33 58%,#b23f0c)}
+  .art-wave{animation:wave-slide 3.6s linear infinite}
+  @keyframes wave-slide{to{transform:translateX(-40px)}}
+  /* El avion va y vuelve (ida y vuelta, como los precios) y se da la
+     vuelta en los extremos, asi siempre se le ve viajando. */
+  .plane-fly{transform-box:fill-box;transform-origin:74% 50%;animation:plane-fly 9s ease-in-out infinite}
+  @keyframes plane-fly{
+    0%{transform:translate(-118px,4px) scaleX(1)}
+    44%{transform:translate(178px,-4px) scaleX(1)}
+    54%{transform:translate(178px,-4px) scaleX(-1)}
+    94%{transform:translate(-118px,4px) scaleX(-1)}
+    100%{transform:translate(-118px,4px) scaleX(1)}}
+  .cloud-drift{animation:cloud-drift 7s ease-in-out infinite alternate}
+  @keyframes cloud-drift{from{transform:translateX(0)}to{transform:translateX(15px)}}
+  .dolphin-jump{transform-box:fill-box;transform-origin:center;animation:dolphin-jump 3.4s ease-in-out infinite}
+  @keyframes dolphin-jump{
+    0%,100%{transform:translateY(7px) rotate(-14deg)}
+    45%{transform:translateY(-9px) rotate(2deg)}
+    72%{transform:translateY(2px) rotate(13deg)}}
+  .splash{transform-box:fill-box;transform-origin:center;animation:splash 3.4s ease-in-out infinite}
+  @keyframes splash{0%,55%,100%{opacity:0;transform:scale(.5)}72%{opacity:.95;transform:scale(1.25)}88%{opacity:0;transform:scale(1.5)}}
+  .beam{transform-box:fill-box;transform-origin:100% 50%;animation:beam-sweep 5.5s ease-in-out infinite alternate}
+  @keyframes beam-sweep{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+  .twinkle{animation:signal-pulse 2.6s ease-in-out infinite}
+  .palm-sway-sm{transform-box:fill-box;transform-origin:50% 100%;animation:palm-sway 5.5s ease-in-out infinite alternate}
+  .sun-pulse-sm{transform-box:fill-box;transform-origin:center;animation:sun-pulse 5s ease-in-out infinite alternate}
+  .bubble{animation:bubble-rise 3.8s ease-in infinite}
+  @keyframes bubble-rise{
+    0%{transform:translateY(7px);opacity:0}
+    30%{opacity:.9}
+    100%{transform:translateY(-19px);opacity:0}}
+  .fish-swim{transform-box:fill-box;transform-origin:center;animation:fish-swim 9s linear infinite}
+  @keyframes fish-swim{
+    0%{transform:translate(-28px,2px) scaleX(1)}
+    44%{transform:translate(28px,-2px) scaleX(1)}
+    54%{transform:translate(28px,-2px) scaleX(-1)}
+    94%{transform:translate(-28px,2px) scaleX(-1)}
+    100%{transform:translate(-28px,2px) scaleX(1)}}
+  .droplet{animation:droplet-fall 2.8s ease-in infinite}
+  @keyframes droplet-fall{
+    0%{transform:translateY(0);opacity:0}
+    28%,68%{opacity:1}
+    76%,100%{transform:translateY(17px);opacity:0}}
+  .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.8s ease-out infinite}
+  @keyframes ripple{
+    0%,66%{transform:scale(.4);opacity:0}
+    76%{opacity:.85}
+    100%{transform:scale(1.6);opacity:0}}
+  .boat-bob{transform-box:fill-box;transform-origin:50% 82%;animation:boat-bob 4.5s ease-in-out infinite}
+  @keyframes boat-bob{
+    0%,100%{transform:translateY(0) rotate(-1.6deg)}
+    50%{transform:translateY(-2.5px) rotate(1.6deg)}}
+  .note-float{animation:note-float 4s ease-in-out infinite}
+  @keyframes note-float{
+    0%{transform:translateY(5px);opacity:0}
+    30%,70%{opacity:1}
+    100%{transform:translateY(-13px);opacity:0}}
+  /* Fuera de pantalla, las escenas se pausan (bateria en el movil) */
+  .step.is-offscreen *,.route-art.is-offscreen *{animation-play-state:paused!important}
+
   @media print{
-    .road,.scroll-progress,.hero-decor,.sticky-bar{display:none!important}
+    .road,.scroll-progress,.hero-decor,.sticky-bar,.route-art{display:none!important}
     html.js-reveal .reveal{opacity:1!important;transform:none!important}
   }
 </style>
@@ -671,17 +778,102 @@
         <p data-es="Sin cuentas ni intermediarios: tu reserva llega directo al teléfono de Michael, que atiende las 24 horas. No pagas nada por adelantado; pagas en efectivo, en cualquier moneda, al finalizar el viaje." data-en="No accounts, no middlemen: your booking goes straight to Michael's phone, and he's available 24 hours a day. You pay nothing upfront; you pay cash, in any currency, at the end of the trip.">Sin cuentas ni intermediarios: tu reserva llega directo al teléfono de Michael, que atiende las 24 horas. No pagas nada por adelantado; pagas en efectivo, en cualquier moneda, al finalizar el viaje.</p>
       </div>
       <div class="steps">
-        <div class="step reveal" style="--d:.05s">
+        <div class="step step-map reveal" style="--d:.05s">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <rect width="320" height="112" fill="#fdf0cd"/>
+              <ellipse cx="256" cy="92" rx="62" ry="25" fill="#cfe3a8"/>
+              <g stroke="#ffffff" stroke-width="7" opacity=".75" fill="none">
+                <path d="M0 78 H320"/><path d="M54 0 V112"/><path d="M150 0 Q160 56 146 112"/>
+                <path d="M230 0 V112"/><path d="M0 30 H320"/>
+              </g>
+              <g fill="#f7dfae" stroke="#ecd29e">
+                <rect x="66" y="40" width="30" height="20" rx="3"/><rect x="168" y="8" width="34" height="16" rx="3"/>
+                <rect x="242" y="40" width="26" height="18" rx="3"/><rect x="96" y="86" width="28" height="16" rx="3"/>
+              </g>
+              <path d="M0 0 H116 Q94 34 110 58 Q122 82 102 112 H0 Z" fill="#a8dcd2" opacity=".85"/>
+              <path d="M8 44 Q34 38 58 46 M6 66 Q30 60 52 68" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+              <circle cx="238" cy="88" r="7" fill="#7aa31a" opacity=".65"/><circle cx="268" cy="98" r="9" fill="#5c7a12" opacity=".5"/>
+              <path class="map-route" d="M34 90 C84 92 82 40 134 46 C184 52 196 82 238 62 C258 52 266 42 275 35" fill="none" stroke="#d92c1e" stroke-width="3.5" stroke-linecap="round"/>
+              <g transform="translate(34 90)"><g class="map-pin">
+                <path d="M0 0 C-9 -12 -8 -25 0 -25 C8 -25 9 -12 0 0 Z" fill="#e85a17" stroke="#ffffff" stroke-width="2"/>
+                <circle cy="-16" r="4" fill="#ffffff"/>
+              </g></g>
+              <g transform="translate(285 30)"><g class="map-x">
+                <circle r="15" fill="#ffffff" opacity=".92" stroke="#d92c1e" stroke-width="2"/>
+                <path d="M-6.5 -6.5 L6.5 6.5 M6.5 -6.5 L-6.5 6.5" stroke="#d92c1e" stroke-width="4.5" stroke-linecap="round"/>
+              </g></g>
+            </svg>
+          </div>
           <div class="n">1</div>
           <h3 data-es="Elige tu ruta" data-en="Pick your route">Elige tu ruta</h3>
           <p data-es="Mira las rutas y precios, o pide un traslado a tu medida si no ves lo que buscas." data-en="Check the routes and prices, or ask for a custom trip if you don't see what you need.">Mira las rutas y precios, o pide un traslado a tu medida si no ves lo que buscas.</p>
         </div>
-        <div class="step reveal" style="--d:.17s">
+        <div class="step step-send reveal" style="--d:.17s">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <circle cx="52" cy="24" r="13" fill="#f7b733" opacity=".5"/>
+              <ellipse cx="150" cy="100" rx="120" ry="10" fill="#d9e6b8" opacity=".7"/>
+              <path class="distance-line" d="M62 80 Q152 6 244 50" fill="none" stroke="#e85a17" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+              <g transform="translate(28 50)"><g class="msg-fly">
+                <rect width="58" height="40" rx="6" fill="#ffffff" stroke="#e8c9a0" stroke-width="1.6"/>
+                <path d="M3 5 L29 25 L55 5" fill="none" stroke="#e85a17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 36 L22 23 M52 36 L36 23" stroke="#f0d3a4" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="29" cy="25" r="6.5" fill="#17a34a" stroke="#ffffff" stroke-width="1.6"/>
+                <path d="M26 25 L28.2 27.2 L32.4 22.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g></g>
+              <path class="signal-arc" d="M228 34 Q220 46 228 58" fill="none" stroke="#17a34a" stroke-width="3" stroke-linecap="round"/>
+              <path class="signal-arc" style="animation-delay:.45s" d="M217 27 Q203 46 217 65" fill="none" stroke="#17a34a" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(238 13)">
+                <rect width="54" height="88" rx="11" fill="#2c5226"/>
+                <rect x="5" y="7" width="44" height="67" rx="6" fill="#fff8ec"/>
+                <rect x="11" y="15" width="32" height="21" rx="8" fill="#cdeacb"/>
+                <path d="M16 22 H38 M16 29 H31" stroke="#5c7a12" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M33 46 L36.5 49.5 L43 42" fill="none" stroke="#17a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="20" y="79" width="14" height="3" rx="1.5" fill="#d9e6c8"/>
+              </g>
+            </svg>
+          </div>
           <div class="n">2</div>
           <h3 data-es="Envía la reserva" data-en="Send your booking">Envía la reserva</h3>
           <p data-es="Completa el formulario y se abre WhatsApp con tu reserva ya escrita. Solo tienes que darle enviar." data-en="Fill in the form and WhatsApp opens with your booking already written. You just press send.">Completa el formulario y se abre WhatsApp con tu reserva ya escrita. Solo tienes que darle enviar.</p>
         </div>
-        <div class="step reveal" style="--d:.29s">
+        <div class="step step-confirm reveal" style="--d:.29s">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <ellipse cx="62" cy="104" rx="34" ry="6" fill="#cfe0ae"/>
+              <ellipse cx="258" cy="104" rx="34" ry="6" fill="#cfe0ae"/>
+              <path class="distance-line" d="M86 72 L234 38" fill="none" stroke="#b97a3a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="86" cy="72" r="4" fill="#e85a17"/><circle cx="234" cy="38" r="4" fill="#5c7a12"/>
+              <g transform="translate(62 104)"><g class="person-bob">
+                <path d="M-25 0 Q-23 -31 0 -33 Q23 -31 25 0 Z" fill="#e85a17"/>
+                <circle cy="-49" r="15" fill="#f2c49b"/>
+                <path d="M-15 -52 Q-13 -66 0 -66 Q14 -66 15 -51 Q7 -59 -2 -58 Q-11 -57 -15 -52 Z" fill="#4a2c18"/>
+                <path d="M13 -25 Q27 -35 18 -47" fill="none" stroke="#f2c49b" stroke-width="7" stroke-linecap="round"/>
+                <g transform="translate(17 -53) rotate(18)"><g class="phone-ring-sm">
+                  <rect x="-4.5" y="-11" width="9" height="22" rx="3" fill="#33241a"/>
+                  <rect x="-2.5" y="-8" width="5" height="14" rx="1.5" fill="#bfe6e2"/>
+                </g></g>
+              </g></g>
+              <g transform="translate(258 104)"><g class="person-bob" style="animation-delay:.7s">
+                <path d="M-25 0 Q-23 -31 0 -33 Q23 -31 25 0 Z" fill="#5c7a12"/>
+                <circle cy="-49" r="15" fill="#c68642"/>
+                <path d="M-15 -55 Q-14 -68 0 -68 Q14 -68 15 -55 Z" fill="#e85a17"/>
+                <path d="M-21 -54 H15" stroke="#b23f0c" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M-13 -25 Q-27 -35 -18 -47" fill="none" stroke="#c68642" stroke-width="7" stroke-linecap="round"/>
+                <g transform="translate(-17 -53) rotate(-18)"><g class="phone-ring-sm" style="animation-delay:.9s">
+                  <rect x="-4.5" y="-11" width="9" height="22" rx="3" fill="#33241a"/>
+                  <rect x="-2.5" y="-8" width="5" height="14" rx="1.5" fill="#bfe6e2"/>
+                </g></g>
+              </g></g>
+              <path class="signal-arc" d="M96 34 Q103 42 96 50" fill="none" stroke="#17a34a" stroke-width="2.8" stroke-linecap="round"/>
+              <path class="signal-arc" style="animation-delay:.5s" d="M224 24 Q217 32 224 40" fill="none" stroke="#17a34a" stroke-width="2.8" stroke-linecap="round"/>
+              <g transform="translate(160 30)"><g class="confirm-check">
+                <circle r="18" fill="#17a34a" stroke="#ffffff" stroke-width="3.5"/>
+                <path d="M-8 .5 L-2.5 6.5 L9 -7" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g></g>
+            </svg>
+          </div>
           <div class="n">3</div>
           <h3 data-es="Michael confirma" data-en="Michael confirms">Michael confirma</h3>
           <p data-es="Te confirma disponibilidad, hora de recogida y precio final antes de comenzar el viaje. Pagas en efectivo al finalizar." data-en="He confirms availability, pickup time and the final price before the trip starts. You pay cash at the end.">Te confirma disponibilidad, hora de recogida y precio final antes de comenzar el viaje. Pagas en efectivo al finalizar.</p>
@@ -944,6 +1136,120 @@
   var routesEl = document.getElementById("routes");
   var serviceSel = document.getElementById("f-service");
 
+  /* Mini escena animada que acompana a la foto de cada ruta, en una
+     franja bajo la imagen para no tapar el collage. Solo decoracion:
+     aria-hidden y sin texto, asi no afecta a los idiomas. */
+  function wavePath(y){
+    var d = "M-40 " + y + " Q-20 " + (y - 6) + " 0 " + y;
+    for (var x = 40; x <= 760; x += 40) d += " T" + x + " " + y;
+    return d;
+  }
+  function artSvg(inner){
+    return '<svg viewBox="0 0 720 40" preserveAspectRatio="xMidYMid slice" focusable="false">' + inner + "</svg>";
+  }
+  var ROUTE_ART = {
+    aeropuerto: artSvg(
+      '<g class="cloud-drift" fill="#ffffff" opacity=".85"><ellipse cx="252" cy="13" rx="22" ry="7"/><ellipse cx="266" cy="9" rx="14" ry="6"/></g>' +
+      '<g class="cloud-drift" style="animation-delay:-3s" fill="#ffffff" opacity=".7"><ellipse cx="468" cy="10" rx="18" ry="6"/><ellipse cx="480" cy="7" rx="11" ry="5"/></g>' +
+      '<rect x="0" y="33" width="720" height="7" fill="rgba(90,58,38,.28)"/>' +
+      '<path class="distance-line" d="M0 36.5 H720" stroke="#ffe9b8" stroke-width="2.4"/>' +
+      '<g transform="translate(305 17)"><g class="plane-fly">' +
+        '<path class="distance-line" d="M-122 7 L-40 5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>' +
+        '<path d="M-32 -3 L-43 -15 L-32 -15 L-21 -4 Z" fill="#5c7a12"/>' +
+        '<path d="M-36 4 Q-32 -5 -12 -6 L28 -5 Q45 -4 49 1 Q45 6 28 7 L-14 8 Q-32 8 -36 4 Z" fill="#ffffff" stroke="#d98a4a" stroke-width="1.4"/>' +
+        '<path d="M3 -5 L-7 -16 L5 -16 L15 -5 Z" fill="#e85a17"/>' +
+        '<circle cx="8" cy="0" r="2.1" fill="#2f8f9e"/><circle cx="18" cy="0" r="2.1" fill="#2f8f9e"/><circle cx="28" cy="0" r="2.1" fill="#2f8f9e"/>' +
+      "</g></g>"),
+    habana: artSvg(
+      '<circle class="twinkle" cx="252" cy="10" r="2.4" fill="#ffffff"/><circle class="twinkle" style="animation-delay:.8s" cx="310" cy="6" r="1.8" fill="#ffffff"/>' +
+      '<circle cx="272" cy="14" r="7" fill="#fff3d6"/>' +
+      '<path class="art-wave" d="' + wavePath(34) + '" fill="none" stroke="#2f8f9e" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>' +
+      '<g transform="translate(462 2)">' +
+        '<polygon class="beam" points="-2,8 -96,-3 -96,21" fill="rgba(247,183,51,.42)"/>' +
+        '<path d="M-11 38 L-7 13 H7 L11 38 Z" fill="#ffffff"/>' +
+        '<path d="M-8.6 20 H8.6 L9.6 27 H-9.6 Z" fill="#d94f10"/>' +
+        '<rect x="-6" y="5" width="12" height="8" rx="2" fill="#33241a"/><circle cy="9" r="3.4" fill="#f7b733"/>' +
+        '<path d="M-8 5 L0 -2 L8 5 Z" fill="#b23f0c"/>' +
+      "</g>"),
+    varadero: artSvg(
+      '<circle class="sun-pulse-sm" cx="442" cy="13" r="9" fill="#f7b733"/>' +
+      '<path class="art-wave" d="' + wavePath(34) + '" fill="none" stroke="#2f8f9e" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>' +
+      '<ellipse cx="298" cy="38" rx="52" ry="5" fill="#f0d3a4"/>' +
+      '<g transform="translate(298 0)"><g class="palm-sway-sm">' +
+        '<path d="M0 39 Q-4 20 2 9" fill="none" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/>' +
+        '<g fill="none" stroke="#3d6b2f" stroke-width="3" stroke-linecap="round">' +
+          '<path d="M2 9 Q-14 0 -25 5"/><path d="M2 9 Q-8 -3 -19 -3"/><path d="M2 9 Q2 -4 -6 -7"/>' +
+          '<path d="M2 9 Q12 -3 21 -4"/><path d="M2 9 Q17 1 27 6"/>' +
+        "</g>" +
+        '<circle cx="-2" cy="12" r="3" fill="#7a4a24"/><circle cx="6" cy="12" r="3" fill="#96602f"/>' +
+      "</g></g>"),
+    saturno: artSvg(
+      '<polygon points="300,0 330,0 312,40 288,40" fill="#ffffff" opacity=".14"/>' +
+      '<polygon points="392,0 414,0 430,40 410,40" fill="#ffffff" opacity=".1"/>' +
+      '<g fill="#dff6fa"><circle class="bubble" cx="298" cy="30" r="3"/><circle class="bubble" style="animation-delay:1.1s" cx="320" cy="34" r="2.1"/>' +
+      '<circle class="bubble" style="animation-delay:.5s" cx="408" cy="32" r="3.4"/><circle class="bubble" style="animation-delay:1.9s" cx="430" cy="28" r="2.2"/></g>' +
+      '<g transform="translate(362 20)"><g class="fish-swim">' +
+        '<path d="M-18 0 Q-4 -10 15 -3 Q22 0 15 3 Q-4 11 -18 0 Z" fill="#f59b23"/>' +
+        '<path d="M-17 0 L-29 -8 L-29 8 Z" fill="#e85a17"/><circle cx="10" cy="-1" r="1.9" fill="#33241a"/>' +
+      "</g></g>" +
+      '<path d="M262 40 Q258 28 264 20 M272 40 Q274 30 269 24" fill="none" stroke="#7ac74f" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M458 40 V26 M458 31 L447 22 M458 28 L469 19" fill="none" stroke="#ff8a70" stroke-width="3.4" stroke-linecap="round"/>'),
+    matanzas: artSvg(
+      '<g fill="#6b4a33" opacity=".85"><polygon points="238,0 262,0 250,17"/><polygon points="302,0 322,0 312,12"/>' +
+      '<polygon points="346,0 374,0 360,19"/><polygon points="402,0 422,0 412,13"/><polygon points="452,0 478,0 465,18"/></g>' +
+      '<g transform="translate(360 21)"><g class="droplet"><path d="M0 -6 Q5.5 2 0 7 Q-5.5 2 0 -6 Z" fill="#a8e6f2"/></g></g>' +
+      '<path class="art-wave" d="' + wavePath(36) + '" fill="none" stroke="#7fd4e6" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' +
+      '<ellipse class="ripple" cx="360" cy="35" rx="17" ry="3.6" fill="none" stroke="#dff6fa" stroke-width="2"/>'),
+    delfinario: artSvg(
+      '<path class="art-wave" d="' + wavePath(31) + '" fill="none" stroke="#57b3c9" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>' +
+      '<g transform="translate(306 21)"><g class="dolphin-jump">' +
+        '<path d="M-32 4 Q-16 -13 8 -13 Q24 -13 34 -4 L45 -11 L42 1 Q30 11 6 11 Q-16 11 -27 7 L-39 13 L-35 3 Z" fill="#4a90b8"/>' +
+        '<path d="M-24 7 Q0 13 30 3 Q16 11 -6 10 Q-18 9 -24 7 Z" fill="#dff2f8"/>' +
+        '<path d="M-2 -12 Q4 -20 11 -12 Q3 -10 -2 -12 Z" fill="#3a7ca5"/><circle cx="27" cy="-3" r="1.8" fill="#17303c"/>' +
+      "</g></g>" +
+      '<g transform="translate(412 24) scale(.78)"><g class="dolphin-jump" style="animation-delay:.55s">' +
+        '<path d="M-32 4 Q-16 -13 8 -13 Q24 -13 34 -4 L45 -11 L42 1 Q30 11 6 11 Q-16 11 -27 7 L-39 13 L-35 3 Z" fill="#67a8c9"/>' +
+        '<path d="M-24 7 Q0 13 30 3 Q16 11 -6 10 Q-18 9 -24 7 Z" fill="#eef9fc"/>' +
+        '<path d="M-2 -12 Q4 -20 11 -12 Q3 -10 -2 -12 Z" fill="#4a90b8"/><circle cx="27" cy="-3" r="1.8" fill="#17303c"/>' +
+      "</g></g>" +
+      '<g fill="#ffffff"><circle class="splash" cx="272" cy="33" r="2.6"/><circle class="splash" style="animation-delay:.12s" cx="342" cy="33" r="2.2"/>' +
+      '<circle class="splash" style="animation-delay:.67s" cx="446" cy="34" r="2.2"/></g>' +
+      '<path class="art-wave" style="animation-delay:-1.8s" d="' + wavePath(36) + '" fill="none" stroke="#2f8f9e" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>'),
+    marina: artSvg(
+      '<circle class="sun-pulse-sm" cx="452" cy="11" r="7.5" fill="#f7b733"/>' +
+      '<path class="art-wave" d="' + wavePath(35) + '" fill="none" stroke="#2f8f9e" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' +
+      '<g transform="translate(360 2)"><g class="boat-bob">' +
+        '<path d="M0 0 V27" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"/>' +
+        '<polygon points="3,2 3,25 25,25" fill="#ffffff" stroke="#ecd29e"/>' +
+        '<polygon points="-3,7 -3,25 -19,25" fill="#f7b733"/>' +
+        '<path d="M-29 27 H31 L22 37 H-20 Z" fill="#b23f0c"/>' +
+        '<path d="M-25 30.5 H27" stroke="#ffe9b8" stroke-width="2.2"/>' +
+      "</g></g>"),
+    bares: artSvg(
+      '<g transform="translate(286 24) scale(.82)"><g class="note-float" style="animation-delay:2.1s">' +
+        '<ellipse cx="0" cy="8" rx="5" ry="3.6" fill="#f7b733" transform="rotate(-18)"/>' +
+        '<path d="M4.6 7 V-9" stroke="#f7b733" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M4.6 -9 Q13 -7 10.5 1 Q8.5 -3.5 4.6 -3.5 Z" fill="#f7b733"/>' +
+      "</g></g>" +
+      '<g transform="translate(334 7)">' +
+        '<path d="M6 7 L17 -4" stroke="#a8c61a" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<polygon points="-15,9 15,9 10.5,30 -10.5,30" fill="#f59b23" opacity=".92"/>' +
+        '<path d="M-18 4 H18 L12 33 H-12 Z" fill="rgba(255,255,255,.16)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>' +
+        '<circle cx="-16" cy="5" r="6" fill="#ffe27a" stroke="#f59b23" stroke-width="1.6"/>' +
+        '<g fill="#fff3d6"><circle class="bubble" cx="-5" cy="27" r="1.9"/><circle class="bubble" style="animation-delay:1.2s" cx="4" cy="28" r="1.5"/></g>' +
+      "</g>" +
+      '<g transform="translate(396 23)"><g class="note-float">' +
+        '<ellipse cx="0" cy="8" rx="5" ry="3.6" fill="#f7b733" transform="rotate(-18)"/>' +
+        '<path d="M4.6 7 V-9" stroke="#f7b733" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M4.6 -9 Q13 -7 10.5 1 Q8.5 -3.5 4.6 -3.5 Z" fill="#f7b733"/>' +
+      "</g></g>" +
+      '<g transform="translate(436 26) scale(.78)"><g class="note-float" style="animation-delay:1.35s">' +
+        '<ellipse cx="0" cy="8" rx="5" ry="3.6" fill="#ffe27a" transform="rotate(-18)"/>' +
+        '<path d="M4.6 7 V-9" stroke="#ffe27a" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M4.6 -9 Q13 -7 10.5 1 Q8.5 -3.5 4.6 -3.5 Z" fill="#ffe27a"/>' +
+      "</g></g>")
+  };
+
   function renderRoutes(){
     routesEl.innerHTML = "";
     ROUTES.forEach(function(r, i){
@@ -952,6 +1258,7 @@
       card.style.setProperty("--d", ((i % 2) * 0.1) + "s");
       var html = "";
       if (r.img) html += '<img class="photo" src="' + r.img + '" alt="' + r.alt[lang] + '" width="1280" height="720" loading="lazy" />';
+      if (ROUTE_ART[r.id]) html += '<div class="route-art" data-art="' + r.id + '" aria-hidden="true">' + ROUTE_ART[r.id] + "</div>";
       html += '<div class="route-body"><div class="route-top"><h3>' + r.name[lang] + '</h3>' +
               '<div class="price"><b>' + r.price + ' USD/EUR</b><small>' + STR.perTrip[lang] + '</small></div></div>' +
               '<p>' + r.desc[lang] + '</p>' +
@@ -1120,16 +1427,24 @@
   observeReveals();
   var routesEl = document.getElementById("routes");
   if (routesEl && "MutationObserver" in window){
-    new MutationObserver(observeReveals).observe(routesEl, { childList:true });
+    new MutationObserver(function(){ observeReveals(); observePauses(); })
+      .observe(routesEl, { childList:true });
   }
 
-  /* Pausar las animaciones infinitas fuera de pantalla (bateria) */
+  /* Pausar las animaciones infinitas fuera de pantalla (bateria);
+     las tarjetas de rutas se recrean al cambiar de idioma, por eso
+     observePauses se vuelve a llamar desde el MutationObserver. */
   var pauseIO = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
     });
   }, { threshold: 0 });
-  document.querySelectorAll(".hero, .road").forEach(function(el){ pauseIO.observe(el); });
+  function observePauses(){
+    document.querySelectorAll(".hero, .road, .step, .route-art").forEach(function(el){
+      pauseIO.observe(el);
+    });
+  }
+  observePauses();
 })();
 </script>
 </body>

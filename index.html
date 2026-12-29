@@ -561,7 +561,7 @@
   .route-art[data-art="habana"]{background:linear-gradient(90deg,#8fc3d4,#f2cf9a 70%,#f7b733)}
   .route-art[data-art="varadero"]{background:linear-gradient(90deg,#cdeef2,#fdf0cd 62%,#f7e3ba)}
   .route-art[data-art="saturno"]{background:linear-gradient(90deg,#1d6a7a,#2f8f9e 58%,#57b3ac)}
-  .route-art[data-art="matanzas"]{background:linear-gradient(90deg,#a97c50,#c9a06b 55%,#8a6a4a)}
+  .route-art[data-art="matanzas"]{background:linear-gradient(90deg,#cdeef2,#eef3d8 55%,#fdf0cd)}
   .route-art[data-art="delfinario"]{background:linear-gradient(90deg,#a8e0ee,#d8f3f2 58%,#bfe6f2)}
   .route-art[data-art="marina"]{background:linear-gradient(90deg,#bfe6f2,#eef3d8 60%,#fdeecb)}
   .route-art[data-art="bares"]{background:linear-gradient(90deg,#5b3a26,#8a5a33 58%,#b23f0c)}
@@ -578,13 +578,28 @@
     100%{transform:translate(-118px,4px) scaleX(1)}}
   .cloud-drift{animation:cloud-drift 7s ease-in-out infinite alternate}
   @keyframes cloud-drift{from{transform:translateX(0)}to{transform:translateX(15px)}}
-  .dolphin-jump{transform-box:fill-box;transform-origin:center;animation:dolphin-jump 3.4s ease-in-out infinite}
-  @keyframes dolphin-jump{
-    0%,100%{transform:translateY(7px) rotate(-14deg)}
-    45%{transform:translateY(-9px) rotate(2deg)}
-    72%{transform:translateY(2px) rotate(13deg)}}
-  .splash{transform-box:fill-box;transform-origin:center;animation:splash 3.4s ease-in-out infinite}
-  @keyframes splash{0%,55%,100%{opacity:0;transform:scale(.5)}72%{opacity:.95;transform:scale(1.25)}88%{opacity:0;transform:scale(1.5)}}
+  /* Los delfines brincan a traves del aro rojo: salen del agua a la
+     izquierda, cruzan el aro en el centro y caen a la derecha; el
+     segundo sigue al primero con medio ciclo de diferencia. */
+  .dolphin-through{transform-box:fill-box;transform-origin:center;animation:dolphin-through 3.6s ease-in-out infinite}
+  @keyframes dolphin-through{
+    0%{transform:translate(-112px,19px) rotate(-27deg);opacity:0}
+    10%{transform:translate(-86px,7px) rotate(-21deg);opacity:1}
+    30%{transform:translate(-44px,-3px) rotate(-11deg);opacity:1}
+    50%{transform:translate(0,-6px) rotate(1deg);opacity:1}
+    70%{transform:translate(44px,-1px) rotate(13deg);opacity:1}
+    90%{transform:translate(86px,9px) rotate(24deg);opacity:1}
+    100%{transform:translate(112px,21px) rotate(28deg);opacity:0}}
+  .splash{transform-box:fill-box;transform-origin:center;animation:splash 3.6s ease-in-out infinite}
+  @keyframes splash{0%,20%,100%{opacity:0;transform:scale(.5)}8%{opacity:.95;transform:scale(1.25)}}
+  /* Parque de Matanzas: destello de la foto y saludo de la personita */
+  .photo-flash{transform-box:fill-box;transform-origin:center;animation:photo-flash 3s ease-in-out infinite}
+  @keyframes photo-flash{
+    0%,58%,100%{opacity:0;transform:scale(.4) rotate(0)}
+    66%{opacity:1;transform:scale(1.25) rotate(20deg)}
+    78%{opacity:0;transform:scale(.7) rotate(35deg)}}
+  .wave-arm{transform-box:fill-box;transform-origin:8% 96%;animation:wave-arm 2.6s ease-in-out infinite}
+  @keyframes wave-arm{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(11deg)}}
   .beam{transform-box:fill-box;transform-origin:100% 50%;animation:beam-sweep 5.5s ease-in-out infinite alternate}
   @keyframes beam-sweep{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
   .twinkle{animation:signal-pulse 2.6s ease-in-out infinite}
@@ -602,16 +617,6 @@
     54%{transform:translate(28px,-2px) scaleX(-1)}
     94%{transform:translate(-28px,2px) scaleX(-1)}
     100%{transform:translate(-28px,2px) scaleX(1)}}
-  .droplet{animation:droplet-fall 2.8s ease-in infinite}
-  @keyframes droplet-fall{
-    0%{transform:translateY(0);opacity:0}
-    28%,68%{opacity:1}
-    76%,100%{transform:translateY(17px);opacity:0}}
-  .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.8s ease-out infinite}
-  @keyframes ripple{
-    0%,66%{transform:scale(.4);opacity:0}
-    76%{opacity:.85}
-    100%{transform:scale(1.6);opacity:0}}
   .boat-bob{transform-box:fill-box;transform-origin:50% 82%;animation:boat-bob 4.5s ease-in-out infinite}
   @keyframes boat-bob{
     0%,100%{transform:translateY(0) rotate(-1.6deg)}
@@ -1195,25 +1200,61 @@
       '<path d="M262 40 Q258 28 264 20 M272 40 Q274 30 269 24" fill="none" stroke="#7ac74f" stroke-width="3" stroke-linecap="round"/>' +
       '<path d="M458 40 V26 M458 31 L447 22 M458 28 L469 19" fill="none" stroke="#ff8a70" stroke-width="3.4" stroke-linecap="round"/>'),
     matanzas: artSvg(
-      '<g fill="#6b4a33" opacity=".85"><polygon points="238,0 262,0 250,17"/><polygon points="302,0 322,0 312,12"/>' +
-      '<polygon points="346,0 374,0 360,19"/><polygon points="402,0 422,0 412,13"/><polygon points="452,0 478,0 465,18"/></g>' +
-      '<g transform="translate(360 21)"><g class="droplet"><path d="M0 -6 Q5.5 2 0 7 Q-5.5 2 0 -6 Z" fill="#a8e6f2"/></g></g>' +
-      '<path class="art-wave" d="' + wavePath(36) + '" fill="none" stroke="#7fd4e6" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' +
-      '<ellipse class="ripple" cx="360" cy="35" rx="17" ry="3.6" fill="none" stroke="#dff6fa" stroke-width="2"/>'),
+      '<g class="cloud-drift" fill="#ffffff" opacity=".8"><ellipse cx="296" cy="8" rx="17" ry="5"/><ellipse cx="307" cy="5.5" rx="10" ry="4"/></g>' +
+      '<rect x="0" y="34" width="720" height="6" fill="#7fb84e" opacity=".75"/>' +
+      '<ellipse cx="360" cy="38" rx="88" ry="4.5" fill="#f0d3a4"/>' +
+      '<g transform="translate(270 0)">' +
+        '<path d="M0 36 V23" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/>' +
+        '<g class="palm-sway-sm"><circle cx="0" cy="14" r="10" fill="#3d6b2f"/><circle cx="-9" cy="19" r="7" fill="#4c7f3a"/><circle cx="9" cy="19" r="7" fill="#4c7f3a"/></g>' +
+      "</g>" +
+      '<g transform="translate(450 0)">' +
+        '<path d="M0 36 V23" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/>' +
+        '<g class="palm-sway-sm" style="animation-delay:-2.4s"><circle cx="0" cy="14" r="10" fill="#3d6b2f"/><circle cx="-9" cy="19" r="7" fill="#4c7f3a"/><circle cx="9" cy="19" r="7" fill="#4c7f3a"/></g>' +
+      "</g>" +
+      '<ellipse cx="302" cy="35.5" rx="13" ry="4" fill="#5c9440"/><ellipse cx="418" cy="35.5" rx="13" ry="4" fill="#5c9440"/>' +
+      '<g>' +
+        '<path d="M363 14 L371 8 M357 14 L352 20" fill="none" stroke="#64707a" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M355 30 L356.5 14 Q356.5 10.5 360 10.5 Q363.5 10.5 363.5 14 L365 30 L361.8 30 L360.6 21 L359.4 30 Z" fill="#64707a"/>' +
+        '<circle cx="360" cy="6.5" r="3.6" fill="#64707a"/>' +
+        '<rect x="345" y="30" width="30" height="3.5" rx="1" fill="#9aa3a8"/>' +
+        '<rect x="349" y="33.5" width="22" height="5" fill="#7d878d"/>' +
+      "</g>" +
+      '<g transform="translate(322 38)"><g class="person-bob">' +
+        '<path d="M-3.5 0 L-2 -9 M3.5 0 L2 -9" fill="none" stroke="#3a5a7c" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<path d="M-5 -16 Q-9 -12 -8 -7" fill="none" stroke="#f2c49b" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M-6 -8 Q-6.5 -19 0 -19.5 Q6.5 -19 6 -8 Z" fill="#e85a17"/>' +
+        '<path d="M5 -16 Q11 -19 12.5 -25" fill="none" stroke="#f2c49b" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<g transform="translate(13.5 -29) rotate(12)"><rect x="-2.6" y="-4.5" width="5.2" height="9" rx="1.4" fill="#33241a"/><rect x="-1.6" y="-3.4" width="3.2" height="6" rx=".8" fill="#bfe6e2"/></g>' +
+        '<circle cy="-24" r="4.6" fill="#f2c49b"/>' +
+        '<path d="M-4.6 -25 Q-4 -29.5 0 -29.5 Q4.5 -29.5 4.6 -24.8 Q2 -27 -1 -26.8 Q-3.5 -26.5 -4.6 -25 Z" fill="#4a2c18"/>' +
+        '<g transform="translate(21 -31)"><path class="photo-flash" d="M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4 Z" fill="#f7b733"/></g>' +
+      "</g></g>" +
+      '<g transform="translate(398 38)"><g class="person-bob" style="animation-delay:.7s">' +
+        '<path d="M-3.5 0 L-2 -9 M3.5 0 L2 -9" fill="none" stroke="#7a4a24" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<path d="M-5 -16 Q-9 -12 -8 -7" fill="none" stroke="#c68642" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M-6 -8 Q-6.5 -19 0 -19.5 Q6.5 -19 6 -8 Z" fill="#93b814"/>' +
+        '<g class="wave-arm"><path d="M5 -16 Q11 -20 12 -27" fill="none" stroke="#c68642" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="-28" r="2.2" fill="#c68642"/></g>' +
+        '<circle cy="-24" r="4.6" fill="#c68642"/>' +
+        '<path d="M-4.8 -25.5 Q-4 -30 0 -30 Q4.8 -30 4.8 -25.5 Z" fill="#e85a17"/>' +
+        '<path d="M3 -25.3 H8.5" stroke="#b23f0c" stroke-width="2" stroke-linecap="round"/>' +
+      "</g></g>"),
     delfinario: artSvg(
       '<path class="art-wave" d="' + wavePath(31) + '" fill="none" stroke="#57b3c9" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>' +
-      '<g transform="translate(306 21)"><g class="dolphin-jump">' +
+      '<rect x="358.6" y="28" width="2.8" height="9" fill="#8a97a3"/>' +
+      '<circle cx="360" cy="15" r="15" fill="none" stroke="#d92c1e" stroke-width="4"/>' +
+      '<g transform="translate(360 21) scale(.72)"><g class="dolphin-through">' +
         '<path d="M-32 4 Q-16 -13 8 -13 Q24 -13 34 -4 L45 -11 L42 1 Q30 11 6 11 Q-16 11 -27 7 L-39 13 L-35 3 Z" fill="#4a90b8"/>' +
         '<path d="M-24 7 Q0 13 30 3 Q16 11 -6 10 Q-18 9 -24 7 Z" fill="#dff2f8"/>' +
         '<path d="M-2 -12 Q4 -20 11 -12 Q3 -10 -2 -12 Z" fill="#3a7ca5"/><circle cx="27" cy="-3" r="1.8" fill="#17303c"/>' +
       "</g></g>" +
-      '<g transform="translate(412 24) scale(.78)"><g class="dolphin-jump" style="animation-delay:.55s">' +
+      '<g transform="translate(360 21) scale(.58)"><g class="dolphin-through" style="animation-delay:-1.8s">' +
         '<path d="M-32 4 Q-16 -13 8 -13 Q24 -13 34 -4 L45 -11 L42 1 Q30 11 6 11 Q-16 11 -27 7 L-39 13 L-35 3 Z" fill="#67a8c9"/>' +
         '<path d="M-24 7 Q0 13 30 3 Q16 11 -6 10 Q-18 9 -24 7 Z" fill="#eef9fc"/>' +
         '<path d="M-2 -12 Q4 -20 11 -12 Q3 -10 -2 -12 Z" fill="#4a90b8"/><circle cx="27" cy="-3" r="1.8" fill="#17303c"/>' +
       "</g></g>" +
-      '<g fill="#ffffff"><circle class="splash" cx="272" cy="33" r="2.6"/><circle class="splash" style="animation-delay:.12s" cx="342" cy="33" r="2.2"/>' +
-      '<circle class="splash" style="animation-delay:.67s" cx="446" cy="34" r="2.2"/></g>' +
+      '<path d="M345 15 A15 15 0 0 0 375 15" fill="none" stroke="#d92c1e" stroke-width="4" stroke-linecap="round"/>' +
+      '<g fill="#ffffff"><circle class="splash" cx="282" cy="34" r="2.6"/><circle class="splash" style="animation-delay:1.8s" cx="282" cy="34" r="2.2"/>' +
+      '<circle class="splash" style="animation-delay:-.65s" cx="438" cy="34" r="2.6"/><circle class="splash" style="animation-delay:1.15s" cx="438" cy="34" r="2.2"/></g>' +
       '<path class="art-wave" style="animation-delay:-1.8s" d="' + wavePath(36) + '" fill="none" stroke="#2f8f9e" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>'),
     marina: artSvg(
       '<circle class="sun-pulse-sm" cx="452" cy="11" r="7.5" fill="#f7b733"/>' +

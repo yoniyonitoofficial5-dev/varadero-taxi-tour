@@ -266,10 +266,7 @@
     content:"";display:block;width:56px;height:4px;border-radius:999px;margin-top:16px;
     background:linear-gradient(90deg,var(--lime),var(--orange));
   }
-  .car-grid .lead{color:var(--ink-2);font-size:18px;margin-bottom:20px}
-  .car-facts{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
-  .car-facts li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
-  .car-facts svg{width:21px;height:21px;color:var(--accent-icon);flex:none;margin-top:2px}
+  .car-grid .lead{color:var(--ink-2);font-size:18px;margin-bottom:26px}
     .btn-dark{background:var(--heading);color:#fff;box-shadow:0 8px 20px rgba(23,69,47,.24)}
   .btn-dark:hover{background:#0f3a27}
   @media (max-width:900px){ .car-grid{grid-template-columns:1fr;gap:28px} }
@@ -472,13 +469,6 @@
   @keyframes lang-pop{0%{transform:scale(.88)}100%{transform:scale(1)}}
 
   /* El carro: los checks aparecen en orden cuando la seccion entra */
-  .car-grid .reveal.in .car-facts li svg{animation:check-pop .55s cubic-bezier(.34,1.56,.64,1) both}
-  .car-grid .reveal.in .car-facts li:nth-child(1) svg{animation-delay:.25s}
-  .car-grid .reveal.in .car-facts li:nth-child(2) svg{animation-delay:.37s}
-  .car-grid .reveal.in .car-facts li:nth-child(3) svg{animation-delay:.49s}
-  .car-grid .reveal.in .car-facts li:nth-child(4) svg{animation-delay:.61s}
-  .car-grid .reveal.in .car-facts li:nth-child(5) svg{animation-delay:.73s}
-  .car-grid .reveal.in .car-facts li:nth-child(6) svg{animation-delay:.85s}
 
   /* Reserva: campos que se levantan al enfocar, brillo al pasar */
   input,select,textarea{transition:border-color .18s ease,box-shadow .25s ease,transform .25s ease}
@@ -770,14 +760,6 @@
       <div class="reveal reveal-right">
         <h2 id="carro-h" data-es="Nuestro clásico convertible: un Pontiac" data-en="Our classic convertible: a Pontiac">Nuestro clásico convertible: un Pontiac</h2>
         <p class="lead" data-es="Este es el carro de la casa: un Pontiac clásico convertible, naranja y verde lima, imposible de no reconocer frente a tu hotel. Con él realizamos los traslados y excursiones por Varadero, Matanzas y La Habana. Y si en el horario que necesitas ya estamos en otro viaje, coordinamos con un chofer de confianza, siempre acordándolo antes contigo, para que no te quedes sin tu traslado." data-en="This is our house car: a classic Pontiac convertible, orange and lime green — impossible to miss outside your hotel. With it, we carry out transfers and trips around Varadero, Matanzas and Havana. And if we are already on another trip at the time you need, we arrange a trusted driver — always agreed with you first — so you're never left without your ride.">Este es el carro de la casa: un Pontiac clásico convertible, naranja y verde lima, imposible de no reconocer frente a tu hotel. Con él realizamos los traslados y excursiones por Varadero, Matanzas y La Habana. Y si en el horario que necesitas ya estamos en otro viaje, coordinamos con un chofer de confianza, siempre acordándolo antes contigo, para que no te quedes sin tu traslado.</p>
-        <ul class="car-facts">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-es="Hasta 5 pasajeros, con equipaje moderado" data-en="Up to 5 passengers, with moderate luggage">Hasta 5 pasajeros, con equipaje moderado</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-es="Recogida en Varadero, Matanzas y Cárdenas" data-en="Pickup in Varadero, Matanzas and Cárdenas">Recogida en Varadero, Matanzas y Cárdenas</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-es="Reserva y coordinación directa por llamada o WhatsApp" data-en="Direct booking and coordination by phone or WhatsApp">Reserva y coordinación directa por llamada o WhatsApp</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-es="Precio verificado antes de comenzar y pago en efectivo al finalizar" data-en="Price checked before the trip and cash payment at the end">Precio verificado antes de comenzar y pago en efectivo al finalizar</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-es="Convertible clásico para paseos y fotos" data-en="Classic convertible for rides and photos">Convertible clásico para paseos y fotos</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-es="Te ayudamos con tus fotos durante el recorrido" data-en="We help you with your photos along the way">Te ayudamos con tus fotos durante el recorrido</span></li>
-        </ul>
         <a class="btn btn-dark" href="#reservar" data-es="Reservar este carro" data-en="Book this car">Reservar este carro</a>
       </div>
     </div>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" role="img" aria-label="Varadero Taxi Tour">
+  <title>Varadero Taxi Tour</title>
+  <style>
+  .lc-body{animation:lc-bob 2.6s ease-in-out infinite}
+  .lc-spokes{transform-box:fill-box;transform-origin:center;animation:lc-spin 3.4s linear infinite}
+  .lc-road{animation:lc-road 1.6s linear infinite}
+  @keyframes lc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
+  @keyframes lc-spin{to{transform:rotate(360deg)}}
+  @keyframes lc-road{to{stroke-dashoffset:-26}}
+  @media (prefers-reduced-motion: reduce){.lc-body,.lc-spokes,.lc-road{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffd98f"/>
+    </linearGradient>
+    <linearGradient id="lg-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2761f"/><stop offset="1" stop-color="#d94f10"/>
+    </linearGradient>
+    <linearGradient id="lg-lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9e021"/><stop offset="1" stop-color="#93b814"/>
+    </linearGradient>
+    <linearGradient id="lg-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f9fa"/><stop offset="1" stop-color="#aeb8bd"/>
+    </linearGradient>
+    </defs>
+  <rect width="132" height="132" rx="28" fill="url(#lg-bg)"/>
+  <g transform="translate(0 28)">
+    <circle cx="112" cy="14" r="8" fill="#f7b733"/>
+    <line class="lc-road" x1="8" y1="67" x2="124" y2="67" stroke="#b23f0c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" opacity=".5"/>
+    <g class="lc-body">
+      <!-- interior abierto: asientos y capota plegada -->
+      <path d="M26 27.5 Q27 20 36 19.8 L62 19.8 Q68 20 68 27.5 Z" fill="#3d2b23"/>
+      <rect x="37" y="16" width="8.5" height="11.5" rx="3.5" fill="#6b4632"/>
+      <rect x="52" y="16" width="8.5" height="11.5" rx="3.5" fill="#6b4632"/>
+      <path d="M37.5 18.5 Q41.2 16.8 45 18.5 M52.5 18.5 Q56.2 16.8 60 18.5" fill="none" stroke="#e8c9a0" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- volante -->
+      <circle cx="71" cy="23" r="4.2" fill="none" stroke="#33241a" stroke-width="1.8"/>
+      <path d="M71 23 L76.5 28" stroke="#33241a" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- carrocería naranja -->
+      <path d="M13 52 Q9 52 9.5 46 L11 35 Q11.5 28.5 19 28 L66 26.5 Q76 26.5 86 28 Q105 30.5 117 35.5 Q124 38.5 123 45 L122 50 Q122 52 119 52 L115 52 A13 13 0 0 0 89 52 L45 52 A13 13 0 0 0 19 52 Z" fill="url(#lg-body)"/>
+      <!-- panel trasero verde lima, como en el carro real -->
+      <path d="M11.2 36 Q11.8 29 19 28.6 L54 27.4 Q61 27.4 59.5 33 Q57.5 41.5 47 42.5 L21 42.5 Q12.5 42.5 11.2 36 Z" fill="url(#lg-lime)"/>
+      <!-- moldura cromada lateral y puerta -->
+      <path d="M13 45.5 L84 45.5" stroke="#f2f5f6" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+      <path d="M62 27.5 L62 51 M62 27.5 Q74 27.5 76 33 L76 51" fill="none" stroke="rgba(90,40,10,.28)" stroke-width="1.3"/>
+      <path d="M66 33.5 L71 33.5" stroke="#eef2f3" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- franja cromada del capó y parrilla -->
+      <path d="M90 29.5 Q104 31.5 114 35" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M119.5 41 Q122.5 43.5 121.8 46.5" fill="none" stroke="url(#lg-chrome)" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- parabrisas -->
+      <path d="M84 28 L76.5 12.5 L81 11 L89.5 28 Z" fill="#bfe6e2" opacity=".92" stroke="#d7dde0" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- faro con aro verde lima -->
+      <circle cx="115" cy="37" r="5.2" fill="#c9e021" stroke="#7a9a10" stroke-width="1"/>
+      <circle cx="115" cy="37" r="2.7" fill="#fff6d8"/>
+      <!-- parachoques cromados -->
+      <rect x="4.5" y="46.5" width="12" height="5.5" rx="2.75" fill="url(#lg-chrome)" stroke="#9aa3a8" stroke-width=".6"/>
+      <rect x="114" y="46.5" width="13" height="5.5" rx="2.75" fill="url(#lg-chrome)" stroke="#9aa3a8" stroke-width=".6"/>
+    </g>
+    <!-- ruedas -->
+    <g>
+      <circle cx="32" cy="54" r="11" fill="#2b211c"/>
+      <circle cx="32" cy="54" r="6.8" fill="#cfd6da" stroke="#8f979c" stroke-width=".8"/>
+      <g class="lc-spokes" stroke="#f4f7f8" stroke-width="2.6" stroke-linecap="round">
+        <path d="M32 54 L32 48.5 M32 54 L37.2 52.3 M32 54 L35.2 58.5 M32 54 L28.8 58.5 M32 54 L26.8 52.3"/>
+      </g>
+      <circle cx="32" cy="54" r="2" fill="#b23f0c"/>
+    </g>
+    <g>
+      <circle cx="102" cy="54" r="11" fill="#2b211c"/>
+      <circle cx="102" cy="54" r="6.8" fill="#cfd6da" stroke="#8f979c" stroke-width=".8"/>
+      <g class="lc-spokes" stroke="#f4f7f8" stroke-width="2.6" stroke-linecap="round">
+        <path d="M102 54 L102 48.5 M102 54 L107.2 52.3 M102 54 L105.2 58.5 M102 54 L98.8 58.5 M102 54 L96.8 52.3"/>
+      </g>
+      <circle cx="102" cy="54" r="2" fill="#b23f0c"/>
+    </g>
+    </g>
+</svg>
